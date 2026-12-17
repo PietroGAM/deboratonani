@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Débora Tonani Nail Designer | Unha em Gel Vila Mariana e Moema</title>
+    <meta name="description" content="Alongamento de unhas, esmaltação em gel, manicure e pedicure com acabamento impecável e naturalidade na Vila Mariana e Moema, São Paulo. Nota 5,0 no Google.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (elegância/feminino) e Plus Jakarta Sans (leitura/modernidade) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Configuração customizada do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rosebrand: {
+                            50: '#FDF8F7',
+                            100: '#F9ECE9',
+                            200: '#F2D5CF',
+                            300: '#E5B4A9',
+                            400: '#D48F80',
+                            500: '#B86E60',
+                            600: '#9A5447',
+                            700: '#7D4238',
+                        },
+                        nude: {
+                            50: '#FCFBF9',
+                            100: '#F7F3EE',
+                            200: '#EDE5DC',
+                            300: '#DCD0C2',
+                            800: '#3D352E',
+                            900: '#26201C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilo do Carrossel Contínuo (Marquee) */
+        @keyframes marquee {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 45s linear infinite;
+            will-change: transform;
+        }
+
+        /* Pausa o carrossel ao passar o mouse em cima */
+        .marquee-wrapper:hover .marquee-track,
+        .marquee-wrapper:active .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* Suavização nas bordas do carrossel */
+        .marquee-mask {
+            mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+        }
+
+        /* Animação sutil do botão flutuante de WhatsApp */
+        @keyframes pulse-soft {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+            }
+        }
+        .whatsapp-pulse {
+            animation: pulse-soft 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-nude-50 text-nude-800 font-sans antialiased selection:bg-rosebrand-200 selection:text-nude-900">
+
+    <!-- ==================== HEADER / NAVEGAÇÃO ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-nude-50/90 backdrop-blur-md border-b border-nude-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex flex-col group">
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-nude-900 group-hover:text-rosebrand-600 transition-colors">
+                        Débora Tonani
+                    </span>
+                    <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-rosebrand-500 font-medium -mt-1">
+                        Nail Designer
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-nude-800">
+                    <a href="#sobre" class="hover:text-rosebrand-500 transition-colors">Sobre</a>
+                    <a href="#servicos" class="hover:text-rosebrand-500 transition-colors">Serviços</a>
+                    <a href="#diferenciais" class="hover:text-rosebrand-500 transition-colors">Diferenciais</a>
+                    <a href="#depoimentos" class="hover:text-rosebrand-500 transition-colors">Avaliações</a>
+                    <a href="#localizacao" class="hover:text-rosebrand-500 transition-colors">Localização</a>
+                </nav>
+
+                <!-- Botão Agendar Desktop -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20fazer%20as%20unhas."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-nude-900 hover:bg-rosebrand-600 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        Agendar Horário
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl text-nude-900 hover:bg-nude-100 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-nude-200 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#sobre" class="mobile-link block py-2.5 px-3 rounded-xl text-nude-800 hover:bg-rosebrand-50 font-medium">Sobre</a>
+            <a href="#servicos" class="mobile-link block py-2.5 px-3 rounded-xl text-nude-800 hover:bg-rosebrand-50 font-medium">Serviços</a>
+            <a href="#diferenciais" class="mobile-link block py-2.5 px-3 rounded-xl text-nude-800 hover:bg-rosebrand-50 font-medium">Diferenciais</a>
+            <a href="#depoimentos" class="mobile-link block py-2.5 px-3 rounded-xl text-nude-800 hover:bg-rosebrand-50 font-medium">Avaliações (5,0★)</a>
+            <a href="#localizacao" class="mobile-link block py-2.5 px-3 rounded-xl text-nude-800 hover:bg-rosebrand-50 font-medium">Localização</a>
+            <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20fazer%20as%20unhas."
+               target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 w-full bg-rosebrand-500 text-white font-medium py-3.5 rounded-full mt-2 shadow-sm">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                Agendar pelo WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-gradient-to-b from-rosebrand-50/80 via-nude-50 to-nude-50">
+        <!-- Elementos decorativos suaves -->
+        <div class="absolute top-20 right-0 w-72 h-72 bg-rosebrand-200/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 left-0 w-80 h-80 bg-nude-200/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Coluna de Texto -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <!-- Selo de Avaliação Google -->
+                    <a href="#depoimentos" class="inline-flex items-center gap-2.5 bg-white/90 border border-rosebrand-200/80 px-4 py-2 rounded-full shadow-sm mb-6 hover:border-rosebrand-400 transition-colors">
+                        <div class="flex text-amber-400 text-xs gap-0.5">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs sm:text-sm font-semibold text-nude-900">5,0 no Google</span>
+                        <span class="text-xs text-nude-800/70">• Vila Mariana & Moema</span>
+                    </a>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-nude-900 leading-[1.12] tracking-tight mb-6">
+                        Unhas impecáveis com <span class="italic text-rosebrand-600">naturalidade</span> e cuidado em cada detalhe.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-nude-800/80 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8 font-light">
+                        Especialista em unhas em gel, alongamento e esmaltação com materiais de alta qualidade. Um atendimento acolhedor, delicado e sob medida para realçar a sua beleza.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20fazer%20as%20unhas."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-rosebrand-500 hover:bg-rosebrand-600 text-white font-medium px-8 py-4 rounded-full shadow-md hover:shadow-lg transition-all duration-300 text-sm sm:text-base">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            Agendar pelo WhatsApp
+                        </a>
+                        <a href="#servicos"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-nude-100 text-nude-900 border border-nude-200 font-medium px-7 py-4 rounded-full transition-all duration-300 text-sm sm:text-base">
+                            Conhecer Serviços
+                        </a>
+                    </div>
+
+                    <!-- Informações rápidas -->
+                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-nude-800/75">
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock text-rosebrand-500"></i>
+                            Atendimento 24h (com hora marcada)
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-rosebrand-500"></i>
+                            Rua Santa Cruz, Vila Mariana - SP
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Coluna Visual -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-lg">
+                        <!-- Moldura decorativa traseira -->
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-rosebrand-200/60 to-nude-200/60 rounded-[2.5rem] rotate-2"></div>
+                        
+                        <!-- Imagem principal com fallback elegante -->
+                        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-rosebrand-100">
+                            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x1000/F9ECE9/9A5447?text=D%C3%A9bora+Tonani%0ANail+Designer';"
+                                 alt="Unhas em gel com acabamento natural e impecável por Débora Tonani"
+                                 class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Card flutuante de confiança -->
+                        <div class="absolute -bottom-5 -left-4 sm:-left-8 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-xl border border-nude-100 flex items-center gap-3.5 max-w-[260px]">
+                            <div class="w-12 h-12 rounded-full bg-rosebrand-100 flex items-center justify-center text-rosebrand-600 shrink-0">
+                                <i class="fa-solid fa-gem text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-nude-900">Acabamento Premium</p>
+                                <p class="text-xs text-nude-800/70">Materiais selecionados e durabilidade</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOBRE SECTION ==================== -->
+    <section id="sobre" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Imagem / Composição -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="relative rounded-[2rem] overflow-hidden shadow-lg aspect-[4/4] bg-nude-100">
+                        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80"
+                             onerror="this.onerror=null; this.src='https://placehold.co/800x800/F7F3EE/7D4238?text=Cuidado+%26+Delicadeza';"
+                             alt="Ambiente acolhedor e atendimento de Nail Designer Débora Tonani"
+                             class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <!-- Texto Sobre -->
+                <div class="lg:col-span-7 order-1 lg:order-2 lg:pl-8">
+                    <span class="text-xs uppercase tracking-[0.22em] text-rosebrand-500 font-semibold block mb-3">
+                        Sobre a Profissional
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-nude-900 leading-tight mb-6">
+                        Excelência, delicadeza e paixão por unhas naturais e saudáveis.
+                    </h2>
+                    <p class="text-nude-800/80 leading-relaxed mb-5 text-base">
+                        Olá, eu sou a <strong>Débora Tonani</strong>. Meu propósito vai muito além de deixar suas unhas bonitas: eu entrego uma experiência de autocuidado, confiança e bem-estar em um ambiente acolhedor entre a <strong>Vila Mariana e Moema</strong>.
+                    </p>
+                    <p class="text-nude-800/80 leading-relaxed mb-8 text-base">
+                        Cada atendimento é feito sem pressa, com olhar extremamente detalhista e utilizando apenas produtos de altíssima qualidade. Seja em um alongamento em gel, unhas acrílicas ou uma esmaltação em gel, meu compromisso é o acabamento fino, natural e duradouro que você merece.
+                    </p>
+
+                    <!-- Selos / Valores da Empresa -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-rosebrand-50/70 border border-rosebrand-100">
+                            <i class="fa-solid fa-crown text-rosebrand-500 mt-1"></i>
+                            <div>
+                                <h3 class="text-sm font-semibold text-nude-900">Empreendedora Dedicada</h3>
+                                <p class="text-xs text-nude-800/70 mt-0.5">Atendimento personalizado e humanizado.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-rosebrand-50/70 border border-rosebrand-100">
+                            <i class="fa-solid fa-shield-heart text-rosebrand-500 mt-1"></i>
+                            <div>
+                                <h3 class="text-sm font-semibold text-nude-900">Ambiente Acolhedor</h3>
+                                <p class="text-xs text-nude-800/70 mt-0.5">Espaço seguro, confortável e bom para ir com crianças.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20e%20agendar%20meu%20hor%C3%A1rio."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 text-rosebrand-600 hover:text-rosebrand-700 font-semibold text-sm group">
+                        Falar diretamente com a Débora no WhatsApp
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVIÇOS SECTION ==================== -->
+    <section id="servicos" class="py-20 lg:py-28 bg-nude-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.22em] text-rosebrand-500 font-semibold block mb-3">
+                    Nossos Serviços
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-nude-900 mb-4">
+                    Cuidado completo para suas mãos e pés
+                </h2>
+                <p class="text-nude-800/75 text-base font-light">
+                    Técnicas modernas executadas com precisão para garantir beleza, resistência e acabamento natural.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1: Alongamento de Unhas -->
+                <div class="bg-white rounded-3xl p-7 border border-nude-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rosebrand-50 flex items-center justify-center text-rosebrand-500 mb-6">
+                            <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-nude-900 mb-3">Alongamento em Gel</h3>
+                        <p class="text-sm text-nude-800/75 leading-relaxed mb-6">
+                            Alongamento com curvatura natural, resistência ideal e acabamento fino que se parece com a sua própria unha.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Gostaria%20de%20saber%20valores%20e%20hor%C3%A1rios%20para%20Alongamento%20em%20Gel."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-between w-full pt-4 border-t border-nude-100 text-sm font-medium text-rosebrand-600 hover:text-rosebrand-700">
+                        <span>Agendar este serviço</span>
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                    </a>
+                </div>
+
+                <!-- Card 2: Esmaltação em Gel -->
+                <div class="bg-white rounded-3xl p-7 border border-nude-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rosebrand-50 flex items-center justify-center text-rosebrand-500 mb-6">
+                            <i class="fa-solid fa-sparkles text-2xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-nude-900 mb-3">Esmaltação em Gel</h3>
+                        <p class="text-sm text-nude-800/75 leading-relaxed mb-6">
+                            Brilho intenso, secagem imediata em cabine e durabilidade prolongada sem descascar no dia a dia.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Gostaria%20de%20saber%20valores%20e%20hor%C3%A1rios%20para%20Esmalta%C3%A7%C3%A3o%20em%20Gel."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-between w-full pt-4 border-t border-nude-100 text-sm font-medium text-rosebrand-600 hover:text-rosebrand-700">
+                        <span>Agendar este serviço</span>
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                    </a>
+                </div>
+
+                <!-- Card 3: Unhas Acrílicas -->
+                <div class="bg-white rounded-3xl p-7 border border-nude-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rosebrand-50 flex items-center justify-center text-rosebrand-500 mb-6">
+                            <i class="fa-solid fa-gem text-2xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-nude-900 mb-3">Unhas Acrílicas</h3>
+                        <p class="text-sm text-nude-800/75 leading-relaxed mb-6">
+                            Estrutura firme e elegante, perfeita para quem busca máxima durabilidade com acabamento impecável.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Gostaria%20de%20saber%20valores%20e%20hor%C3%A1rios%20para%20Unhas%20Acr%C3%ADlicas."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-between w-full pt-4 border-t border-nude-100 text-sm font-medium text-rosebrand-600 hover:text-rosebrand-700">
+                        <span>Agendar este serviço</span>
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                    </a>
+                </div>
+
+                <!-- Card 4: Manicure e Pedicure -->
+                <div class="bg-white rounded-3xl p-7 border border-nude-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rosebrand-50 flex items-center justify-center text-rosebrand-500 mb-6">
+                            <i class="fa-solid fa-spa text-2xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-nude-900 mb-3">Manicure & Pedicure</h3>
+                        <p class="text-sm text-nude-800/75 leading-relaxed mb-6">
+                            Cutilagem cuidadosa, hidratação e esmaltação delicada para pés e mãos sempre impecáveis.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Gostaria%20de%20saber%20valores%20e%20hor%C3%A1rios%20para%20Manicure%20e%20Pedicure."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-between w-full pt-4 border-t border-nude-100 text-sm font-medium text-rosebrand-600 hover:text-rosebrand-700">
+                        <span>Agendar este serviço</span>
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DIFERENCIAIS SECTION ==================== -->
+    <section id="diferenciais" class="py-20 lg:py-24 bg-nude-900 text-nude-50 relative overflow-hidden">
+        <!-- Detalhe de fundo -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#E5B4A9 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs uppercase tracking-[0.22em] text-rosebrand-300 font-semibold block mb-3">
+                    Por que nos escolher
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-white mb-4">
+                    Diferenciais pensados para o seu conforto
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dif 1 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-regular fa-clock text-2xl text-rosebrand-300 mb-4"></i>
+                    <h3 class="text-lg font-semibold text-white mb-2">Atendimento 24 horas</h3>
+                    <p class="text-sm text-nude-200/80 leading-relaxed">
+                        Flexibilidade total de horários para atender você no melhor momento da sua rotina, mediante agendamento prévio.
+                    </p>
+                </div>
+
+                <!-- Dif 2 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-magnifying-glass-plus text-2xl text-rosebrand-300 mb-4"></i>
+                    <h3 class="text-lg font-semibold text-white mb-2">Acabamento Detalhista</h3>
+                    <p class="text-sm text-nude-200/80 leading-relaxed">
+                        Rigor técnico em cada etapa, garantindo unhas simétricas, naturais e com durabilidade superior.
+                    </p>
+                </div>
+
+                <!-- Dif 3 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-award text-2xl text-rosebrand-300 mb-4"></i>
+                    <h3 class="text-lg font-semibold text-white mb-2">Materiais de Qualidade</h3>
+                    <p class="text-sm text-nude-200/80 leading-relaxed">
+                        Uso exclusivo de produtos confiáveis e higienização cuidadosa para proteger a saúde das suas unhas.
+                    </p>
+                </div>
+
+                <!-- Dif 4 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-credit-card text-2xl text-rosebrand-300 mb-4"></i>
+                    <h3 class="text-lg font-semibold text-white mb-2">Facilidade no Pagamento</h3>
+                    <p class="text-sm text-nude-200/80 leading-relaxed">
+                        Aceitamos cartão de crédito, cartão de débito e pagamentos por aproximação (NFC) pelo celular.
+                    </p>
+                </div>
+
+                <!-- Dif 5 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-child-reaching text-2xl text-rosebrand-300 mb-4"></i>
+                    <h3 class="text-lg font-semibold text-white mb-2">Bom para ir com Crianças</h3>
+                    <p class="text-sm text-nude-200/80 leading-relaxed">
+                        Ambiente calmo, acolhedor e familiar, preparado com carinho para receber mães e seus pequenos.
+                    </p>
+                </div>
+
+                <!-- Dif 6 -->
+                <div class="bg-white/5 border border-white/10 rounded-3xl p-6 hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-star text-2xl text-rosebrand-300 mb-4"></i>
+                    <h3 class="text-lg font-semibold text-white mb-2">Nota 5,0 no Google</h3>
+                    <p class="text-sm text-nude-200/80 leading-relaxed">
+                        Avaliação máxima de nossas clientes, que destacam o cuidado, carinho e excelência dos resultados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DEPOIMENTOS (CARROSSEL CONTÍNUO) ==================== -->
+    <section id="depoimentos" class="py-20 lg:py-28 bg-rosebrand-50/50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="text-xs uppercase tracking-[0.22em] text-rosebrand-500 font-semibold block mb-3">
+                        Depoimentos Reais
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-nude-900">
+                        O que dizem nossas clientes
+                    </h2>
+                </div>
+
+                <!-- Resumo Google -->
+                <div class="inline-flex items-center gap-4 bg-white px-5 py-3.5 rounded-2xl border border-rosebrand-100 shadow-sm self-start">
+                    <div class="text-center">
+                        <span class="block text-2xl font-bold text-nude-900 leading-none">5,0</span>
+                    </div>
+                    <div class="h-8 w-px bg-nude-200"></div>
+                    <div>
+                        <div class="flex text-amber-400 text-sm gap-0.5 mb-0.5">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-xs text-nude-800/70">Baseado nas avaliações do Google</p>
+                    </div>
+                </div>
+            </div>
+            <p class="text-xs text-nude-800/60 mt-4">
+                <i class="fa-regular fa-hand-pointer mr-1"></i> Passe o mouse (ou toque) sobre um depoimento para pausar a leitura.
+            </p>
+        </div>
+
+        <!-- Carrossel Lento e Contínuo (Marquee) -->
+        <div class="marquee-wrapper marquee-mask w-full overflow-hidden py-4 cursor-pointer">
+            <div class="marquee-track flex gap-6">
+                
+                <!-- ====== GRUPO 1 (5 Avaliações) ====== -->
+                
+                <!-- 1. Ariane Mendes Gomes -->
+                <article class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">5 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Minhas unhas ficaram perfeitas! Debora é uma profissional muito cuidadosa e detalhista, usa materiais muito bons. Além dela ser uma querida! Tem muita qualidade!"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rosebrand-100 text-rosebrand-700 font-semibold flex items-center justify-center text-sm shrink-0">A</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Ariane Mendes Gomes</h3>
+                            <p class="text-xs text-nude-800/60">Pedicure, Manicure • Esmaltação em gel</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Gilvania Gomes -->
+                <article class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">6 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Excelente Profissional!! Não gostava de fazer unhas em gel, pois não achava a excelência de resultados. Mas, com a Débora a experiência foi fantástica super recomendo acabamento impecável!!"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-nude-200 text-nude-900 font-semibold flex items-center justify-center text-sm shrink-0">G</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Gilvania Gomes</h3>
+                            <p class="text-xs text-nude-800/60">Unhas acrílicas, Manicure</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Adéle Carneiro -->
+                <article class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">4 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Serviço impecável da Debora. Super profissional, detalhista ao extremo e uma fofura de pessoa!! Super recomendo"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rosebrand-200 text-rosebrand-700 font-semibold flex items-center justify-center text-sm shrink-0">A</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Adéle Carneiro</h3>
+                            <p class="text-xs text-nude-800/60">Local Guide • Cliente Google</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Elaine Chris -->
+                <article class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">6 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Ótima Profissional na área de alongamento de unhas, ela é detalhista e deixa as unhas com naturalidade, e era tudo que eu procurava, uma profissional assim 👏🏼👏🏼🩷"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rosebrand-100 text-rosebrand-600 font-semibold flex items-center justify-center text-sm shrink-0">E</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Elaine Chris</h3>
+                            <p class="text-xs text-nude-800/60">Alongamento de unhas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Renata Nicoletti Lara -->
+                <article class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">6 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Profissional absolutamente impecável! Recomendo de olhos fechados"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-nude-200 text-nude-800 font-semibold flex items-center justify-center text-sm shrink-0">R</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Renata Nicoletti Lara</h3>
+                            <p class="text-xs text-nude-800/60">Cliente verificada no Google</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ====== GRUPO 2 (Duplicado para efeito infinito contínuo) ====== -->
+
+                <!-- 1. Ariane Mendes Gomes (Cópia) -->
+                <article aria-hidden="true" class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">5 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Minhas unhas ficaram perfeitas! Debora é uma profissional muito cuidadosa e detalhista, usa materiais muito bons. Além dela ser uma querida! Tem muita qualidade!"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rosebrand-100 text-rosebrand-700 font-semibold flex items-center justify-center text-sm shrink-0">A</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Ariane Mendes Gomes</h3>
+                            <p class="text-xs text-nude-800/60">Pedicure, Manicure • Esmaltação em gel</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Gilvania Gomes (Cópia) -->
+                <article aria-hidden="true" class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">6 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Excelente Profissional!! Não gostava de fazer unhas em gel, pois não achava a excelência de resultados. Mas, com a Débora a experiência foi fantástica super recomendo acabamento impecável!!"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-nude-200 text-nude-900 font-semibold flex items-center justify-center text-sm shrink-0">G</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Gilvania Gomes</h3>
+                            <p class="text-xs text-nude-800/60">Unhas acrílicas, Manicure</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Adéle Carneiro (Cópia) -->
+                <article aria-hidden="true" class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">4 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Serviço impecável da Debora. Super profissional, detalhista ao extremo e uma fofura de pessoa!! Super recomendo"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rosebrand-200 text-rosebrand-700 font-semibold flex items-center justify-center text-sm shrink-0">A</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Adéle Carneiro</h3>
+                            <p class="text-xs text-nude-800/60">Local Guide • Cliente Google</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Elaine Chris (Cópia) -->
+                <article aria-hidden="true" class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">6 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Ótima Profissional na área de alongamento de unhas, ela é detalhista e deixa as unhas com naturalidade, e era tudo que eu procurava, uma profissional assim 👏🏼👏🏼🩷"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-rosebrand-100 text-rosebrand-600 font-semibold flex items-center justify-center text-sm shrink-0">E</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Elaine Chris</h3>
+                            <p class="text-xs text-nude-800/60">Alongamento de unhas</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Renata Nicoletti Lara (Cópia) -->
+                <article aria-hidden="true" class="w-[320px] sm:w-[370px] shrink-0 bg-white rounded-3xl p-7 border border-nude-200/70 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-amber-400 text-sm gap-0.5">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-nude-800/50">6 meses atrás</span>
+                        </div>
+                        <p class="text-sm text-nude-800 leading-relaxed mb-6 italic">
+                            "Profissional absolutamente impecável! Recomendo de olhos fechados"
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-nude-100 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-nude-200 text-nude-800 font-semibold flex items-center justify-center text-sm shrink-0">R</div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-nude-900">Renata Nicoletti Lara</h3>
+                            <p class="text-xs text-nude-800/60">Cliente verificada no Google</p>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LOCALIZAÇÃO & CONTATO ==================== -->
+    <section id="localizacao" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+                
+                <!-- Informações de Localização -->
+                <div class="lg:col-span-5 flex flex-col justify-center">
+                    <span class="text-xs uppercase tracking-[0.22em] text-rosebrand-500 font-semibold block mb-3">
+                        Onde Estamos
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-nude-900 mb-6">
+                        Venha viver essa experiência de cuidado
+                    </h2>
+
+                    <div class="space-y-6">
+                        <!-- Endereço -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-rosebrand-50 text-rosebrand-500 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-nude-900">Endereço</h3>
+                                <p class="text-sm text-nude-800/75 leading-relaxed mt-1">
+                                    R. Santa Cruz - Vila Mariana / Jardim Paulista<br>
+                                    São Paulo - SP, 04119-001
+                                </p>
+                                <p class="text-xs text-rosebrand-500 mt-1">Próximo à Vila Mariana e Moema</p>
+                            </div>
+                        </div>
+
+                        <!-- Horário -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-rosebrand-50 text-rosebrand-500 flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-clock text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-nude-900">Horário de Atendimento</h3>
+                                <p class="text-sm text-nude-800/75 mt-1">
+                                    Segunda a Domingo: <strong>Atendimento 24 horas</strong>
+                                </p>
+                                <p class="text-xs text-nude-800/60 mt-0.5">* É recomendado marcar hora com antecedência.</p>
+                            </div>
+                        </div>
+
+                        <!-- Contato -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-rosebrand-50 text-rosebrand-500 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-semibold text-nude-900">WhatsApp & Agendamentos</h3>
+                                <p class="text-sm text-nude-800/75 mt-1">(11) 93008-9735</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                        <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20fazer%20as%20unhas."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-rosebrand-500 hover:bg-rosebrand-600 text-white font-medium px-6 py-3.5 rounded-full shadow-sm transition-colors text-sm">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            Agendar Agora
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=R.+Santa+Cruz,+04119-001,+S%C3%A3o+Paulo+-+SP"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 bg-nude-100 hover:bg-nude-200 text-nude-900 font-medium px-6 py-3.5 rounded-full transition-colors text-sm">
+                            <i class="fa-solid fa-diamond-turn-right"></i>
+                            Traçar Rota
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa Interativo -->
+                <div class="lg:col-span-7 min-h-[340px] lg:min-h-[420px] rounded-3xl overflow-hidden shadow-md border border-nude-200 bg-nude-100">
+                    <iframe
+                        title="Mapa de localização Débora Tonani Nail Designer"
+                        src="https://www.google.com/maps?q=R.+Santa+Cruz,+Vila+Mariana,+S%C3%A3o+Paulo+-+SP,+04119-001&output=embed"
+                        class="w-full h-full min-h-[340px] border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-nude-900 text-nude-200/80 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serif text-xl text-white font-semibold">Débora Tonani Nail Designer</p>
+                <p class="text-xs text-nude-200/60 mt-0.5">Unha em Gel • Vila Mariana & Moema, São Paulo - SP</p>
+            </div>
+            <p class="text-xs text-nude-200/60">
+                © <span id="current-year"></span> Débora Tonani. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+    <a href="https://wa.me/5511930089735?text=Ol%C3%A1%20D%C3%A9bora!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio%20para%20fazer%20as%20unhas."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Agendar pelo WhatsApp"
+       class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] hover:bg-[#20bd5a] text-white rounded-full flex items-center justify-center shadow-xl transition-transform hover:scale-110 whatsapp-pulse">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Scripts Interativos -->
+    <script>
+        // Atualiza o ano no rodapé
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Controle do menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
